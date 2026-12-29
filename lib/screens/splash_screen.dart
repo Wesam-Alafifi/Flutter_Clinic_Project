@@ -1,7 +1,39 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
-class SplashScreen extends StatelessWidget {
+import '../services/user_storage.dart';
+import 'registration_screen.dart';
+import 'main_screen.dart';
+
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    checkUser();
+  }
+
+  // التحقق من بيانات المستخدم
+  Future<void> checkUser() async {
+    await Future.delayed(const Duration(seconds: 2));
+
+    final hasUser = await UserStorage.hasUser();
+
+    if (!mounted) return;
+
+    if (hasUser) {
+      Get.offAll(() => const MainScreen());
+    } else {
+      Get.offAll(() => const RegistrationScreen());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +64,10 @@ class SplashScreen extends StatelessWidget {
               'تقاريرك الطبية أصبحت أسهل',
               style: Theme.of(context).textTheme.bodyMedium,
             ),
+
+            const SizedBox(height: 25),
+
+            const CircularProgressIndicator(),
           ],
         ),
       ),

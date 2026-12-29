@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'home_screen.dart';
-
 import 'history_screen.dart';
 import 'settings_screen.dart';
 
@@ -17,7 +16,7 @@ class MainScreen extends StatelessWidget {
         return Scaffold(
           body: IndexedStack(
             index: controller.selectedIndex,
-            children: const [
+            children:  const [
               HomeScreen(),
               HistoryScreen(),
               SettingsScreen(),
