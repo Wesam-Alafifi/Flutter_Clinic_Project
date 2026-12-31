@@ -7,36 +7,65 @@ class UserStorage {
   // الحصول على ملف بيانات المستخدم
   static Future<File> getUserFile() async {
     final directory = await getApplicationDocumentsDirectory();
-
     return File('${directory.path}/user_data.json');
   }
 
-  // حفظ بيانات المستخدم
-  static Future<void> saveUser(Map<String, dynamic> user) async {
+  // قراءة جميع البيانات من الملف
+  static Future<Map<String, dynamic>> readData() async {
     final file = await getUserFile();
 
-    String data = jsonEncode(user);
+    if (!await file.exists()) {
+      return {};
+    }
 
-    await file.writeAsString(data);
+    final data = await file.readAsString();
+
+    return jsonDecode(data);
+  }
+
+  // حفظ بيانات المستخدم مع الحفاظ على البيانات الأخرى
+  static Future<void> saveUser(Map<String, dynamic> user) async {
+    final data = await readData();
+
+    // تحديث بيانات المستخدم دون حذف الثيم
+    data.addAll(user);
+
+    final file = await getUserFile();
+    await file.writeAsString(jsonEncode(data));
   }
 
   // قراءة بيانات المستخدم
   static Future<Map<String, dynamic>?> getUser() async {
-    final file = await getUserFile();
+    final data = await readData();
 
-    if (!await file.exists()) {
+    if (data.isEmpty) {
       return null;
     }
 
-    String data = await file.readAsString();
+    return data;
+  }
 
-    return jsonDecode(data);
+  // حفظ اختيار الثيم
+  static Future<void> saveTheme(bool isDark) async {
+    final data = await readData();
+
+    // تخزين حالة الوضع الداكن
+    data['isDark'] = isDark;
+
+    final file = await getUserFile();
+    await file.writeAsString(jsonEncode(data));
+  }
+
+  // قراءة اختيار الثيم
+  static Future<bool> getTheme() async {
+    final data = await readData();
+
+    return data['isDark'] ?? false;
   }
 
   // التحقق من وجود بيانات المستخدم
   static Future<bool> hasUser() async {
     final file = await getUserFile();
-
     return file.exists();
   }
 

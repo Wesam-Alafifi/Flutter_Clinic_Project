@@ -5,6 +5,9 @@ class SettingsController extends GetxController {
 
   // بيانات المستخدم
   var user = {}.obs;
+  // حالة الوضع الداكن
+  var isDark = false.obs;
+
 
   // قراءة البيانات عند فتح الإعدادات
   @override
@@ -31,4 +34,14 @@ class SettingsController extends GetxController {
 
     Get.snackbar('نجاح', 'تم تحديث البيانات');
   }
-}
+
+
+
+// تحديث حالة الثيم وحفظها محليًا
+  Future<void> updateThemeState(bool value) async {
+    isDark.value = value;
+
+    // حفظ الاختيار في ملف المستخدم
+    await UserStorage.saveTheme(value);
+  }
+  }

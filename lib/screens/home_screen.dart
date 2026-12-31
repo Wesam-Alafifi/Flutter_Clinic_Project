@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:your_clinic/screens/upload_screen.dart';
 import '../services/user_storage.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -7,56 +8,81 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    // الحصول على ألوان الثيم الحالي
+    final colors = Theme.of(context).colorScheme;
+
     return FutureBuilder(
       future: UserStorage.getUser(),
+
       builder: (context, snapshot) {
+
+        // انتظار تحميل بيانات المستخدم
         if (!snapshot.hasData) {
           return const Center(
             child: CircularProgressIndicator(),
           );
         }
 
+        // قراءة اسم المستخدم
         final name = snapshot.data?['name'] ?? '';
 
         return Scaffold(
           appBar: AppBar(
             title: const Text('عيادتك'),
           ),
-          body: Padding(
+
+          body: SingleChildScrollView(
             padding: const EdgeInsets.all(20),
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+
+                // بطاقة الترحيب
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(22),
+
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE6F0F7),
+                    color: colors.surface,
                     borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: colors.outlineVariant,
+                    ),
                   ),
+
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Icon(
+
+                      // أيقونة التطبيق
+                      Icon(
                         Icons.health_and_safety_outlined,
                         size: 35,
-                        color: Color(0xFF527C9D),
+                        color: colors.primary,
                       ),
+
                       const SizedBox(height: 15),
+
+                      // الترحيب بالمستخدم
                       Text(
                         'مرحباً، $name 👋',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 23,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF263746),
+                          color: colors.onSurface,
                         ),
                       ),
+
                       const SizedBox(height: 8),
-                      const Text(
+
+                      // وصف البطاقة
+                      Text(
                         'تابع فحوصاتك وتقاريرك الطبية بسهولة.',
                         style: TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF7B8995),
+                          color: colors.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -64,15 +90,19 @@ class HomeScreen extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 25),
-// -------------------------------زر الرفع
+
+                // زر رفع فحص جديد
                 SizedBox(
                   width: double.infinity,
                   height: 55,
+
                   child: ElevatedButton.icon(
                     onPressed: () {
-                      Get.snackbar('عيادتك', 'سنضيف ميزة رفع الفحص لاحقاً');
+                      Get.to(() => UploadScreen());
                     },
+
                     icon: const Icon(Icons.upload_file),
+
                     label: const Text(
                       'رفع فحص جديد',
                       style: TextStyle(
@@ -80,10 +110,12 @@ class HomeScreen extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
+
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF527C9D),
-                      foregroundColor: Colors.white,
+                      backgroundColor: colors.primary,
+                      foregroundColor: colors.onPrimary,
                       elevation: 0,
+
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -91,27 +123,27 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
 
-                // المسافة بين زر الرفع وقسم عن التطبيق
                 const SizedBox(height: 30),
 
-// قسم التعريف بالتطبيق
-                const Text(
+                // عنوان قسم التعريف
+                Text(
                   'عن عيادتك',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
+                    color: colors.onSurface,
                   ),
                 ),
 
                 const SizedBox(height: 10),
 
-// وصف مختصر لفكرة التطبيق
-                const Text(
+                // وصف التطبيق
+                Text(
                   'عيادتك يساعدك على تحليل فحوصاتك الطبية '
                       'والاحتفاظ بتقاريرك في مكان واحد.',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFF7B8995),
+                    color: colors.onSurfaceVariant,
                   ),
                 ),
               ],

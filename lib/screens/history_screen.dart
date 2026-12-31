@@ -5,9 +5,20 @@ class HistoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+
+    // ألوان التطبيق الحالية حسب الثيم
+    final colors = Theme.of(context).colorScheme;
+
+    return Scaffold(
       body: Center(
-        child: Text('سجل التقارير'),
+        child: Text(
+          'سجل التقارير',
+          style: TextStyle(
+            color: colors.onSurface,
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
       ),
     );
   }
